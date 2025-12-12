@@ -1,0 +1,133 @@
+/* Variables pour les couleurs */
+:root {
+  --bg-light: #f4f4f4;
+  --bg-dark: #2c2c2c;
+  --text-light: #333;
+  --text-dark: #f9f9f9;
+  --primary: #3498db;   /* Bleu pour boutons */
+  --danger: #e74c3c;    /* Rouge pour supprimer */
+  --success: #2ecc71;   /* Vert pour tâches actives */
+  --warning: #f1c40f;   /* Jaune pour tâches terminées */
+}
+
+/* Style global */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: var(--bg-light);
+  color: var(--text-light);
+  transition: background 0.3s, color 0.3s;
+}
+
+body.dark {
+  background: var(--bg-dark);
+  color: var(--text-dark);
+}
+
+.container {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 1rem;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+/* Zone d’ajout */
+.task-entry {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.task-entry input {
+  flex: 1;
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.task-entry button {
+  margin-left: 0.5rem;
+  padding: 0.6rem 1rem;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Liste des tâches */
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0.5rem 0;
+  padding: 0.8rem;
+  border-radius: 6px;
+  color: #fff;
+}
+
+/* Tâches actives */
+li.active {
+  background: var(--success);
+}
+
+/* Tâches terminées */
+li.completed {
+  background: var(--warning);
+  text-decoration: line-through;
+}
+
+/* Boutons dans les tâches */
+li button {
+  margin-left: 0.5rem;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+li button.undo {
+  background: var(--primary);
+  color: white;
+}
+
+li button.delete {
+  background: var(--danger);
+  color: white;
+}
+
+/* Bouton thème */
+#themeToggle {
+  display: block;
+  margin: 1rem auto 0;
+  padding: 0.6rem 1rem;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  .task-entry {
+    flex-direction: column;
+  }
+  .task-entry input, .task-entry button {
+    width: 100%;
+    margin: 0.3rem 0;
+  }
+}
